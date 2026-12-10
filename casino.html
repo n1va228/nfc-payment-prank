@@ -1,364 +1,134 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NFC CASINO</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18"><title>NFC CASINO 3.0</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#0b0915;--panel:#171329;--purple:#a855f7;--cyan:#42f5e8;--gold:#ffd166}
-*{box-sizing:border-box}
-body{
- margin:0;background:radial-gradient(ellipse at top,#24133b,var(--bg) 65%);
- color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding:18px
-}
-.app{max-width:520px;margin:auto}
-header{text-align:center;padding:16px 0 20px}
-.logo{font-size:30px;font-weight:900;letter-spacing:4px;color:var(--cyan);
- text-shadow:0 0 18px #42f5e899}
-.subtitle{font-size:10px;letter-spacing:3px;color:#a99bc7;margin-top:7px}
-.balance{
- background:linear-gradient(120deg,#211738,#15283a);
- border:1px solid #7650a8;border-radius:18px;padding:17px;
- text-align:center;box-shadow:0 0 25px #9b5de522
-}
-.balance small{color:#b8a9d4;letter-spacing:2px}
-.money{font-size:32px;font-weight:bold;color:var(--gold);margin-top:7px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.gamebtn{
- min-height:105px;border:1px solid #59427e;border-radius:16px;
- background:linear-gradient(145deg,#211a38,#121322);color:white;
- font-size:17px;font-weight:bold;cursor:pointer
-}
-.gamebtn span{display:block;font-size:30px;margin-bottom:8px}
-.gamebtn:active,button:active{transform:scale(.98)}
-.panel{
- display:none;background:#171329;border:1px solid #59427e;
- border-radius:18px;padding:18px;margin-top:16px
-}
-.panel.active{display:block}
-h2{text-align:center;color:var(--cyan);margin:4px 0 18px}
-button{
- border:0;border-radius:11px;padding:13px 15px;
- background:linear-gradient(100deg,#9146e8,#4d73e8);
- color:white;font-weight:bold;font-size:14px;cursor:pointer
-}
-button.secondary{background:#302849;border:1px solid #69558d}
-button:disabled{opacity:.4;cursor:not-allowed}
-.back{width:100%;margin-top:16px;background:#29223b}
-.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0}
-input,select{
- background:#0d0b18;color:white;border:1px solid #59427e;
- border-radius:9px;padding:12px;min-width:0;flex:1;font-size:16px
-}
-label{font-size:12px;color:#b8a9d4;display:block;margin:12px 0 5px}
-.result{
- text-align:center;margin:16px 0;padding:15px;
- border-radius:12px;background:#0d0b18;color:var(--gold);
- min-height:52px;line-height:1.5
-}
-.reels{display:flex;justify-content:center;gap:10px;margin:25px 0}
-.reel{
- width:82px;height:82px;background:#090814;border:2px solid var(--gold);
- border-radius:14px;display:grid;place-items:center;font-size:43px;
- box-shadow:0 0 15px #ffd16633
-}
-.wheel{
- width:210px;height:210px;border-radius:50%;margin:20px auto;
- border:7px solid var(--gold);display:grid;place-items:center;
- background:conic-gradient(#c52c52 0 50%,#171717 50% 97%,#159b68 97%);
- box-shadow:0 0 25px #a855f755
-}
-.wheel span{font-size:32px;font-weight:bold;text-shadow:0 2px 5px #000}
-.cards{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px 0}
-.card{
- width:57px;height:78px;border-radius:8px;background:#fff;color:#171329;
- display:grid;place-items:center;font-size:22px;font-weight:bold;
- box-shadow:0 3px 10px #0008
-}
-.red{color:#e32650}
-.history{font-size:12px;color:#b8a9d4;line-height:1.8;max-height:120px;overflow:auto}
-.footer{text-align:center;color:#766b8e;font-size:10px;margin:22px 0}
+:root{--bg:#090b18;--panel:#151a2e;--line:#30395d;--cyan:#32f5e5;--violet:#8b5cf6;--pink:#ff3cac;--text:#f4f6ff;--muted:#9ca6c8;--gold:#ffd166;--red:#ff7188;--green:#54e6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#28204d,transparent 40%),radial-gradient(ellipse at 90% 8%,#103a42,transparent 30%),var(--bg);color:var(--text);font:15px system-ui,Arial,sans-serif;min-height:100vh}
+main{max-width:1100px;margin:auto;padding:22px 16px 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand span{color:var(--cyan)}.sub{color:var(--muted);font-size:11px;letter-spacing:3px}
+.panel{background:#151a2eee;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:15px;box-shadow:0 15px 40px #0005}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.auth{max-width:470px;margin:6vh auto}.tabs,.gameTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab,button{border:1px solid var(--line);background:#202744;color:var(--text);padding:11px 14px;border-radius:11px;cursor:pointer;font-weight:700}.tab.active,.gameTabs button.active{border-color:var(--cyan);background:#193b49}.primary{background:linear-gradient(100deg,var(--cyan),var(--violet));color:#08101b;border:0}.danger{border-color:#884052;color:#ffb4c1}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;padding:13px;background:#090d1c;border:1px solid var(--line);border-radius:10px;color:white;outline:none}.field input:focus{border-color:var(--cyan)}.muted{color:var(--muted);font-size:13px}.error{color:#ff8295;min-height:20px;font-size:13px}.success{color:var(--green);min-height:20px;font-size:13px}.hidden{display:none!important}.profile{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.balance{font-size:35px;font-weight:900}.balance small{font-size:15px;color:var(--cyan)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.stat{background:#0c1020;border:1px solid #293252;border-radius:12px;padding:12px}.stat b{display:block;font-size:19px}.stat span{font-size:10px;color:var(--muted)}h2{font-size:19px;margin:0 0 13px}.rankrow{display:grid;grid-template-columns:36px 1fr auto;gap:9px;align-items:center;padding:12px 5px;border-bottom:1px solid #2a3150}.rankrow:last-child{border:0}.place{font-size:19px}.score{font-weight:800;color:var(--cyan)}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:15px}.status{font-size:13px;color:var(--muted)}.adminrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-bottom:1px solid #2a3150;padding:10px 0}.adminrow:last-child{border:0}.adminrow small{display:block;color:var(--muted)}.inline{display:flex;gap:8px;flex-wrap:wrap}.inline>*{flex:1;min-width:120px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.panel{padding:16px}.stats{grid-template-columns:repeat(3,1fr)}.top{align-items:flex-start}.brand{font-size:18px}}
 </style>
 </head>
-<body>
-<div class="app">
-<header>
- <div class="logo">✦ NFC CASINO ✦</div>
- <div class="subtitle">NEON EDITION · VIRTUAL GAME ROOM</div>
-</header>
+<body><main>
+<header class="top"><div><div class="brand">♠ NFC <span>CASINO</span> 3.0</div><div class="sub">MULTIPLAYER CLUB</div></div><button id="logout" class="hidden">Выйти</button></header>
 
-<div class="balance">
- <small>YOUR VIRTUAL BALANCE</small>
- <div class="money" id="balance">10 000 ₸</div>
-</div>
-
-<div id="home">
- <div class="menu">
-  <button class="gamebtn" onclick="openGame('slots')"><span>🎰</span>SLOTS</button>
-  <button class="gamebtn" onclick="openGame('roulette')"><span>🎡</span>ROULETTE</button>
-  <button class="gamebtn" onclick="openGame('blackjack')"><span>🃏</span>BLACKJACK</button>
-  <button class="gamebtn" onclick="openGame('chips')"><span>🪙</span>CHIPS & HISTORY</button>
- </div>
- <div class="result">Добро пожаловать! Выбери игру и испытай удачу.</div>
-</div>
-
-<section class="panel" id="slots">
- <h2>🎰 NEON SLOTS</h2>
- <label>Ставка, ₸</label>
- <input id="slotBet" type="number" min="100" step="100" value="500">
- <div class="reels">
-  <div class="reel" id="r1">🍒</div>
-  <div class="reel" id="r2">🍋</div>
-  <div class="reel" id="r3">💎</div>
- </div>
- <button style="width:100%" id="slotBtn" onclick="spinSlots()">КРУТИТЬ БАРАБАНЫ</button>
- <div class="result" id="slotResult">Три одинаковых символа — большой выигрыш!</div>
- <button class="back" onclick="home()">← В ГЛАВНОЕ МЕНЮ</button>
+<section id="configWarning" class="panel">
+ <h2>Подключение ещё не настроено</h2>
+ <p class="muted">В файле нужно указать Project URL и Publishable key из Supabase. Не вставляй Secret key или service_role key.</p>
 </section>
 
-<section class="panel" id="roulette">
- <h2>🎡 NEON ROULETTE</h2>
- <div class="wheel"><span id="wheelNumber">?</span></div>
- <label>Тип ставки</label>
- <select id="rouletteType" onchange="toggleNumber()">
-  <option value="red">Красное — выплата 2×</option>
-  <option value="black">Чёрное — выплата 2×</option>
-  <option value="green">Зелёное — выплата 14×</option>
-  <option value="number">Конкретное число — выплата 36×</option>
- </select>
- <div id="numberWrap" style="display:none">
-  <label>Число от 0 до 36</label>
-  <input id="rouletteNumber" type="number" min="0" max="36" value="7">
+<section id="authView" class="panel auth hidden">
+ <h2 id="authTitle">Вход в клуб</h2>
+ <div class="tabs"><button class="tab active" id="loginTab">Войти</button><button class="tab" id="signupTab">Регистрация</button></div>
+ <div class="field"><label>НИКНЕЙМ</label><input id="username" maxlength="16" autocomplete="username" placeholder="Например, LuckyFox"></div>
+ <div class="field"><label>ПАРОЛЬ</label><input id="password" type="password" autocomplete="current-password" placeholder="Минимум 8 символов"></div>
+ <button class="primary" id="authSubmit" style="width:100%">ВОЙТИ</button><div class="error" id="authError"></div>
+ <p class="note">Ник: 3–16 символов, латинские буквы, цифры или _. Пароль минимум 8 символов. Используй уникальный пароль, не от других сервисов.</p>
+</section>
+
+<section id="appView" class="hidden">
+ <div class="panel profile"><div><div class="muted">ИГРОК</div><h2 id="playerName" style="font-size:24px;margin:4px 0">—</h2><div class="muted" id="playerLevel">BRONZE MEMBER</div><div class="muted" id="adminTag"></div></div><div><div class="muted">ТВОЙ ВИРТУАЛЬНЫЙ БАЛАНС</div><div class="balance" id="balance">10 000 <small>₸</small></div></div></div>
+ <div class="grid">
+  <section class="panel"><h2>🏆 Рейтинг игроков</h2><div class="gameTabs" id="rankTabs"><button class="active" data-rank="all">Общий</button><button data-rank="slots">Слоты</button><button data-rank="roulette">Рулетка</button><button data-rank="blackjack">Блэкджек</button></div><div id="leaderboard"><div class="status">Загружаю рейтинг…</div></div><div class="note">В рейтинге отображаются только никнеймы и очки. Балансы и личные данные других игроков скрыты.</div></section>
+  <section class="panel"><h2>📊 Моя статистика</h2><div class="stats"><div class="stat"><b id="wins">0</b><span>ПОБЕДЫ</span></div><div class="stat"><b id="games">0</b><span>ИГРЫ</span></div><div class="stat"><b id="net">0 ₸</b><span>РЕЗУЛЬТАТ</span></div></div><div class="note" id="personalStatus">Твои данные хранятся в общей базе и доступны только тебе и серверным функциям.</div><hr style="border:0;border-top:1px solid #30395d;margin:18px 0"><h2>🎁 Ежедневный бонус</h2><p class="muted">Раз в сутки можно получить 1 000 виртуальных фишек.</p><button class="primary" id="bonus">ЗАБРАТЬ БОНУС</button><div class="error" id="bonusMessage"></div></section>
  </div>
- <label>Ставка, ₸</label>
- <input id="rouletteBet" type="number" min="100" step="100" value="500">
- <button style="width:100%;margin-top:15px" onclick="spinRoulette()">КРУТИТЬ РУЛЕТКУ</button>
- <div class="result" id="rouletteResult">Сделай виртуальную ставку!</div>
- <button class="back" onclick="home()">← В ГЛАВНОЕ МЕНЮ</button>
+
+ <section id="adminPanel" class="panel hidden">
+  <h2>🛡️ Административная панель</h2>
+  <p class="muted">Пополнение виртуального баланса. Операция выполняется сервером и записывается в журнал.</p>
+  <div class="inline">
+   <div class="field"><label>НИКНЕЙМ ИГРОКА</label><input id="adminTarget" placeholder="Например, LuckyFox"></div>
+   <div class="field"><label>СУММА ФИШЕК</label><input id="adminAmount" type="number" min="1" max="10000000" step="100" placeholder="1000"></div>
+  </div>
+  <div class="field"><label>ПРИЧИНА (необязательно)</label><input id="adminReason" maxlength="200" placeholder="Бонус игроку"></div>
+  <button class="primary" id="adminAdd">ПОПОЛНИТЬ БАЛАНС</button>
+  <div id="adminMessage" class="success"></div>
+  <h2 style="margin-top:22px">Игроки клуба</h2><div id="adminPlayers" class="status">Нажми «Обновить список».</div>
+  <button id="refreshPlayers" style="margin-top:12px">ОБНОВИТЬ СПИСОК</button>
+ </section>
+
+ <section class="panel"><h2>🎮 Игровой зал</h2><p class="muted">Мультиплеерный профиль, приватность и рейтинги подключены. Игровые расчёты будут включены после добавления защищённых серверных игровых функций.</p><div class="gameTabs"><button disabled>🎰 Слоты — следующий этап</button><button disabled>🎡 Рулетка — следующий этап</button><button disabled>🃏 Блэкджек — следующий этап</button></div><div class="note">Не используй старый casino.html для общего рейтинга: он хранит баланс локально в браузере.</div></section>
 </section>
-
-<section class="panel" id="blackjack">
- <h2>🃏 BLACKJACK</h2>
- <div style="text-align:center;color:#b8a9d4">Твоя цель — набрать ближе к 21, чем дилер.</div>
- <label>Ставка, ₸</label>
- <input id="bjBet" type="number" min="100" step="100" value="500">
- <div style="margin-top:18px">ТВОИ КАРТЫ <b id="playerScore"></b></div>
- <div class="cards" id="playerCards"></div>
- <div>КАРТЫ ДИЛЕРА <b id="dealerScore"></b></div>
- <div class="cards" id="dealerCards"></div>
- <button id="dealBtn" style="width:100%" onclick="deal()">РАЗДАТЬ КАРТЫ</button>
- <div class="controls">
-  <button id="hitBtn" disabled onclick="hit()">ЕЩЁ КАРТУ</button>
-  <button id="standBtn" class="secondary" disabled onclick="stand()">ХВАТИТ</button>
- </div>
- <div class="result" id="bjResult">Начни новую раздачу.</div>
- <button class="back" onclick="home()">← В ГЛАВНОЕ МЕНЮ</button>
-</section>
-
-<section class="panel" id="chips">
- <h2>🪙 VIRTUAL CHIPS</h2>
- <div class="result">Твой баланс: <strong id="chipBalance">10 000 ₸</strong></div>
- <h3>История операций</h3>
- <div class="history" id="history">Пока операций нет.</div>
- <button class="secondary" style="width:100%;margin-top:16px" onclick="resetBalance()">СБРОСИТЬ ДЕМО-БАЛАНС</button>
- <button class="back" onclick="home()">← В ГЛАВНОЕ МЕНЮ</button>
-</section>
-
-<div class="footer">
- DEMO CASINO · ONLY VIRTUAL CURRENCY · NO REAL MONEY
-</div>
-</div>
-
+<footer class="note" style="text-align:center">DEMO ONLY • Виртуальные фишки не имеют денежной стоимости.</footer>
+</main>
 <script>
-const START=10000;
-let balance=START;
-let history=[];
-let player=[],dealer=[],bjActive=false,bjBet=0;
+/* Вставь сюда только Project URL и Publishable key. Не используй Secret/service_role key. */
+const SUPABASE_URL='https://utihhbrhgewaxjxcaizd.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable__vPNdtGsET5hJvt6bcyg8g_QvO0Yn5q';
 
-try{
- const saved=JSON.parse(localStorage.getItem("nfcCasinoData")||"null");
- if(saved && typeof saved.balance==="number" && Array.isArray(saved.history)){
-  balance=Math.max(0,saved.balance);
-  history=saved.history.slice(0,20);
- }
-}catch(e){}
-
-function save(){
- localStorage.setItem("nfcCasinoData",JSON.stringify({balance,history}));
- update();
+const configured=!SUPABASE_URL.startsWith('PASTE_')&&!SUPABASE_PUBLISHABLE_KEY.startsWith('PASTE_');
+const client=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
+let mode='login',rankMode='all',currentProfile=null;
+const $=id=>document.getElementById(id);
+function validName(s){return /^[a-zA-Z0-9_]{3,16}$/.test(s);}
+function alias(s){return s.toLowerCase()+'@players.nf-casino.example.com';}
+function showAuthError(msg){$('authError').textContent=msg||'';}
+function setMode(m){mode=m;$('loginTab').classList.toggle('active',m==='login');$('signupTab').classList.toggle('active',m==='signup');$('authTitle').textContent=m==='login'?'Вход в клуб':'Создать профиль';$('authSubmit').textContent=m==='login'?'ВОЙТИ':'СОЗДАТЬ ПРОФИЛЬ';$('password').autocomplete=m==='login'?'current-password':'new-password';showAuthError('');}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('loginTab').onclick=()=>setMode('login');$('signupTab').onclick=()=>setMode('signup');
+if(!configured){$('configWarning').classList.remove('hidden');$('authView').classList.add('hidden');}
+else{$('authView').classList.remove('hidden');$('configWarning').classList.add('hidden');}
+$('authSubmit').onclick=async()=>{
+ const name=$('username').value.trim(),pass=$('password').value;
+ if(!validName(name)){showAuthError('Ник: 3–16 символов, только латиница, цифры и _.');return;}
+ if(pass.length<8){showAuthError('Пароль должен содержать минимум 8 символов.');return;}
+ $('authSubmit').disabled=true;showAuthError('Подключаюсь…');
+ try{
+  const result=mode==='signup'
+   ?await client.auth.signUp({email:alias(name),password:pass,options:{data:{username:name}}})
+   :await client.auth.signInWithPassword({email:alias(name),password:pass});
+  if(result.error)throw result.error;
+  if(mode==='signup'&&!result.data.session)throw new Error('Регистрация создана, но сессия не выдана. Проверь настройку Confirm email в Supabase.');
+  await loadApp();
+ }catch(e){showAuthError(e.message||'Не удалось выполнить вход.');}
+ finally{$('authSubmit').disabled=false;}
+};
+async function loadApp(){
+ const {data:{user}}=await client.auth.getUser();if(!user)return;
+ const {data:p,error}=await client.from('profiles').select('id,username,balance,wins,losses,games,net_profit,total_wagered,is_admin').eq('id',user.id).single();
+ if(error)throw error;currentProfile=p;
+ $('authView').classList.add('hidden');$('configWarning').classList.add('hidden');$('appView').classList.remove('hidden');$('logout').classList.remove('hidden');
+ $('playerName').textContent=p.username;$('balance').innerHTML=Number(p.balance).toLocaleString('ru-RU')+' <small>₸</small>';
+ $('wins').textContent=p.wins;$('games').textContent=p.games;$('net').textContent=(p.net_profit>=0?'+':'')+Number(p.net_profit).toLocaleString('ru-RU')+' ₸';
+ const level=p.total_wagered>=50000?'DIAMOND':p.total_wagered>=20000?'GOLD':p.total_wagered>=5000?'SILVER':'BRONZE';$('playerLevel').textContent=level+' MEMBER';
+ $('adminTag').textContent=p.is_admin?'🛡️ ADMINISTRATOR':'';
+ $('adminPanel').classList.toggle('hidden',!p.is_admin);
+ await loadLeaderboard();
 }
-function fmt(n){return Math.floor(n).toLocaleString("ru-RU")+" ₸"}
-function update(){
- document.getElementById("balance").textContent=fmt(balance);
- document.getElementById("chipBalance").textContent=fmt(balance);
- document.getElementById("history").innerHTML=
-  history.length?history.map(x=>"• "+x).join("<br>"):"Пока операций нет.";
+async function loadLeaderboard(){
+ $('leaderboard').innerHTML='<div class="status">Загружаю…</div>';
+ let query=rankMode==='all'
+  ?client.from('leaderboard_all').select('username,score,wins,games').order('score',{ascending:false}).limit(50)
+  :client.from('leaderboard_games').select('username,score,wins,games').eq('game',rankMode).order('score',{ascending:false}).limit(50);
+ const {data,error}=await query;if(error){$('leaderboard').innerHTML='<div class="error">'+escapeHtml(error.message)+'</div>';return;}
+ $('leaderboard').innerHTML=data.length?data.map((p,i)=>`<div class="rankrow"><div class="place">${['🥇','🥈','🥉'][i]||('#'+(i+1))}</div><div><b>${escapeHtml(p.username)}</b><div class="muted">${p.wins} побед · ${p.games} игр</div></div><div class="score">${Number(p.score).toLocaleString('ru-RU')} очков</div></div>`).join(''):'<div class="status">Пока нет результатов. Будь первым!</div>';
 }
-function log(text){
- history.unshift(new Date().toLocaleTimeString("ru-RU")+" — "+text);
- history=history.slice(0,20);
- save();
+document.querySelectorAll('[data-rank]').forEach(b=>b.onclick=()=>{rankMode=b.dataset.rank;document.querySelectorAll('[data-rank]').forEach(x=>x.classList.toggle('active',x===b));loadLeaderboard();});
+$('bonus').onclick=async()=>{$('bonus').disabled=true;$('bonusMessage').textContent='';const {data,error}=await client.rpc('claim_daily_bonus');if(error){$('bonusMessage').textContent=error.message;$('bonus').disabled=false;return;}$('bonusMessage').textContent='Бонус начислен: +1 000 виртуальных тенге!';await loadApp();};
+$('adminAdd').onclick=async()=>{
+ if(!currentProfile?.is_admin)return;
+ const target=$('adminTarget').value.trim(),amount=Number($('adminAmount').value),reason=$('adminReason').value.trim()||'Пополнение администратором';
+ $('adminMessage').textContent='';
+ if(!validName(target)){$('adminMessage').textContent='Проверь никнейм игрока.';return;}
+ if(!Number.isInteger(amount)||amount<1||amount>10000000){$('adminMessage').textContent='Сумма должна быть от 1 до 10 000 000.';return;}
+ $('adminAdd').disabled=true;
+ const {data,error}=await client.rpc('admin_add_balance',{target_username:target,amount_to_add:amount,adjustment_reason:reason});
+ $('adminAdd').disabled=false;
+ if(error){$('adminMessage').textContent=error.message;return;}
+ $('adminMessage').textContent='Баланс игрока пополнен. Новый баланс: '+Number(data).toLocaleString('ru-RU')+' ₸';
+ $('adminAmount').value='';await refreshAdminPlayers();if(target.toLowerCase()===currentProfile.username.toLowerCase())await loadApp();
+};
+async function refreshAdminPlayers(){
+ if(!currentProfile?.is_admin)return;
+ $('adminPlayers').textContent='Загружаю список…';
+ const {data,error}=await client.rpc('admin_list_players');
+ if(error){$('adminPlayers').textContent=error.message;return;}
+ $('adminPlayers').innerHTML=data.length?data.map(p=>`<div class="adminrow"><div><b>${escapeHtml(p.username)}</b><small>${p.games} игр · ${p.wins} побед</small></div><b>${Number(p.balance).toLocaleString('ru-RU')} ₸</b></div>`).join(''):'Игроков пока нет.';
 }
-function betValue(id){
- const v=Math.floor(Number(document.getElementById(id).value));
- if(!Number.isFinite(v)||v<100||v>balance){
-  alert("Ставка должна быть от 100 ₸ и не превышать твой баланс.");
-  return null;
- }
- return v;
-}
-function openGame(id){
- document.getElementById("home").style.display="none";
- document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- update();
-}
-function home(){
- document.getElementById("home").style.display="block";
- document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
- update();
-}
-function rand(max){return Math.floor(Math.random()*max)}
-function resetBalance(){
- if(!confirm("Вернуть виртуальный баланс к 10 000 ₸?"))return;
- balance=START;history=[];
- save();
-}
-const symbols=["🍒","🍋","🍇","⭐","🔔","💎"];
-function spinSlots(){
- const bet=betValue("slotBet");if(bet===null)return;
- balance-=bet;save();
- const btn=document.getElementById("slotBtn");
- btn.disabled=true;
- const ids=["r1","r2","r3"];
- let ticks=0;
- const timer=setInterval(()=>{
-  ids.forEach(id=>document.getElementById(id).textContent=symbols[rand(symbols.length)]);
-  ticks++;
-  if(ticks>=14){
-   clearInterval(timer);
-   const result=ids.map(()=>symbols[rand(symbols.length)]);
-   ids.forEach((id,i)=>document.getElementById(id).textContent=result[i]);
-   let multiplier=0;
-   if(result.every(x=>x===result[0])){
-    multiplier=result[0]==="💎"?10:result[0]==="⭐"?7:5;
-   }else if(new Set(result).size===2){multiplier=2;}
-   const win=bet*multiplier;
-   balance+=win;
-   document.getElementById("slotResult").textContent=
-    multiplier?`🎉 Выигрыш ${fmt(win)}! Множитель ${multiplier}×`:`Не повезло! Потеряно ${fmt(bet)}.`;
-   log(multiplier?`Слоты: +${fmt(win-bet)} чистыми`:`Слоты: −${fmt(bet)}`);
-   btn.disabled=false;
-  }
- },100);
-}
-function toggleNumber(){
- document.getElementById("numberWrap").style.display=
- document.getElementById("rouletteType").value==="number"?"block":"none";
-}
-const redNums=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
-async function spinRoulette(){
- const bet=betValue("rouletteBet");if(bet===null)return;
- const type=document.getElementById("rouletteType").value;
- const chosen=Number(document.getElementById("rouletteNumber").value);
- if(type==="number"&&(!Number.isInteger(chosen)||chosen<0||chosen>36)){
-  alert("Выбери число от 0 до 36.");return;
- }
- balance-=bet;save();
- const btn=document.querySelector("#roulette button[onclick='spinRoulette()']");
- btn.disabled=true;
- const display=document.getElementById("wheelNumber");
- for(let i=0;i<22;i++){
-  display.textContent=rand(37);
-  await new Promise(r=>setTimeout(r,65+i*5));
- }
- const n=rand(37);
- display.textContent=n;
- const color=n===0?"green":redNums.includes(n)?"red":"black";
- const won=type==="red"?color==="red":
- type==="black"?color==="black":
- type==="green"?color==="green":n===chosen;
- const mult=type==="number"?36:type==="green"?14:2;
- const payout=won?bet*mult:0;
- balance+=payout;
- document.getElementById("rouletteResult").textContent=
- `Выпало ${n} (${color==="red"?"красное":color==="black"?"чёрное":"зелёное"}). `+
- (won?`🎉 Выигрыш: ${fmt(payout)}!`:`Ставка проиграла: ${fmt(bet)}.`);
- log(won?`Рулетка: +${fmt(payout-bet)} чистыми`:`Рулетка: −${fmt(bet)}`);
- btn.disabled=false;
-}
-function card(){
- const rank=rand(13)+1;
- const suit=["♠","♥","♦","♣"][rand(4)];
- const value=rank===1?11:Math.min(rank,10);
- return {rank,suit,value};
-}
-function score(hand){
- let total=hand.reduce((s,c)=>s+c.value,0);
- let aces=hand.filter(c=>c.rank===1).length;
- while(total>21&&aces>0){total-=10;aces--;}
- return total;
-}
-function cardText(c){return (c.rank===1?"A":c.rank===11?"J":c.rank===12?"Q":c.rank===13?"K":c.rank)+c.suit}
-function renderCards(){
- const render=(id,hand)=>document.getElementById(id).innerHTML=
- hand.map(c=>`<div class="card ${["♥","♦"].includes(c.suit)?"red":""}">${cardText(c)}</div>`).join("");
- render("playerCards",player);render("dealerCards",dealer);
- document.getElementById("playerScore").textContent=score(player);
- document.getElementById("dealerScore").textContent=bjActive?"":score(dealer);
-}
-function deal(){
- if(bjActive)return;
- const bet=betValue("bjBet");if(bet===null)return;
- bjBet=bet;balance-=bet;save();
- player=[card(),card()];dealer=[card(),card()];bjActive=true;
- renderCards();
- document.getElementById("dealerCards").innerHTML=
- `<div class="card">${cardText(dealer[0])}</div><div class="card">?</div>`;
- document.getElementById("dealerScore").textContent="?";
- document.getElementById("dealBtn").disabled=true;
- document.getElementById("hitBtn").disabled=false;
- document.getElementById("standBtn").disabled=false;
- document.getElementById("bjResult").textContent="Твой ход!";
- if(score(player)===21)stand();
-}
-function hit(){
- if(!bjActive)return;
- player.push(card());renderCards();
- if(score(player)>21)finishBJ("bust");
-}
-function stand(){
- if(!bjActive)return;
- while(score(dealer)<17)dealer.push(card());
- renderCards();
- const p=score(player),d=score(dealer);
- if(p>21)finishBJ("bust");
- else if(d>21||p>d)finishBJ("win");
- else if(p===d)finishBJ("push");
- else finishBJ("lose");
-}
-function finishBJ(result){
- bjActive=false;
- const p=score(player),d=score(dealer);
- let payout=0,message="";
- if(result==="win"){
-  payout=bjBet*2;message=`Ты выиграл! ${p} против ${d}. Выплата ${fmt(payout)}.`;
- }else if(result==="push"){
-  payout=bjBet;message=`Ничья! ${p} против ${d}. Ставка возвращена.`;
- }else if(result==="bust"){
-  message=`Перебор! У тебя ${p}. Ставка проиграна.`;
- }else{
-  message=`Дилер победил: ${d} против ${p}. Ставка проиграна.`;
- }
- balance+=payout;
- document.getElementById("bjResult").textContent=message;
- document.getElementById("dealBtn").disabled=false;
- document.getElementById("hitBtn").disabled=true;
- document.getElementById("standBtn").disabled=true;
- log(payout?`Блэкджек: выплата ${fmt(payout)}`:`Блэкджек: −${fmt(bjBet)}`);
-}
-update();
-</script>
-</body>
-</html>
+$('refreshPlayers').onclick=refreshAdminPlayers;
+$('logout').onclick=async()=>{await client.auth.signOut();location.reload();};
+if(configured){client.auth.getSession().then(async({data})=>{if(data.session)try{await loadApp();}catch(e){showAuthError(e.message);}});}
+</script></body></html>
