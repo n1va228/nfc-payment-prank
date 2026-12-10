@@ -234,3 +234,63 @@ input,select{min-width:0}
 @media(max-width:600px){.slots-heading{align-items:flex-start;flex-direction:column;gap:10px}.slots-heading h1{font-size:31px}.slots-live{font-size:8px}.slot-machine-top{padding:12px 15px}.machine-brand{font-size:9px;letter-spacing:1.7px}.machine-lights{gap:5px}.machine-lights b{width:6px;height:6px}.slot-display{margin:14px 10px 0;padding:12px 10px 10px;border-radius:14px}.reel-window{gap:6px;padding:8px}.reel{height:clamp(86px,25vw,118px);font-size:clamp(43px,13vw,65px)}.display-topline,.display-bottomline{font-size:7px;letter-spacing:1px}.slot-controls{padding:16px 14px 8px}.bet-label span{font-size:8px}.slot-side{grid-template-columns:1fr}.payout-row{padding:11px}.payout-symbols{font-size:23px}.spin-button{min-height:54px;font-size:12px}.slot-footnote{font-size:9px;line-height:1.4}}
 @media(max-width:360px){.reel-window{gap:4px;padding:6px}.reel{height:82px;font-size:40px}.bet-presets{gap:5px}.bet-presets button{padding:5px 9px}.machine-brand{letter-spacing:1px}}
 
+
+/* NFC CASINO — unified mobile polish */
+@media (max-width: 850px) {
+  .shell { padding: 10px 12px calc(104px + env(safe-area-inset-bottom)) !important; }
+  .topbar { position: relative; top: auto; min-height: 64px; padding: 9px 12px !important; gap: 8px; border-radius: 14px; }
+  .topbar > a { min-width: 0; flex: 0 1 auto; }
+  .brand { font-size: clamp(14px, 3.8vw, 17px) !important; letter-spacing: 1px; white-space: nowrap; }
+  .sub { font-size: 7px; letter-spacing: 2px; }
+  .user-summary { min-width: 0; gap: 6px !important; font-size: 10px !important; white-space: nowrap; }
+  .user-summary .money, .user-summary .score { white-space: nowrap; }
+  #logoutBtn { flex: 0 0 auto; padding: 8px 10px; font-size: 11px; }
+  .layout { margin-top: 13px !important; gap: 12px !important; }
+  .panel { padding: 16px !important; margin-bottom: 13px !important; border-radius: 16px !important; }
+  .title { line-height: 1.2; overflow-wrap: anywhere; }
+  .mobile-nav { left: 8px !important; right: 8px !important; bottom: calc(7px + env(safe-area-inset-bottom)) !important; min-height: 62px; padding: 6px 4px !important; gap: 2px !important; justify-content: space-around !important; overflow-x: auto; border-radius: 14px !important; }
+  .mobile-nav a { flex: 1 1 0 !important; min-width: 0 !important; padding: 3px 1px !important; font-size: clamp(8px, 2.3vw, 10px) !important; line-height: 1.15; white-space: nowrap; }
+  .mobile-nav span { margin-bottom: 2px !important; font-size: clamp(16px, 4.5vw, 20px) !important; line-height: 1.1; }
+  button, .navlink, .mobile-nav a { -webkit-tap-highlight-color: transparent; }
+  button { min-height: 42px; }
+  input, select { min-height: 42px; }
+  .stats { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .rankrow { grid-template-columns: 30px minmax(0,1fr) auto; }
+  .dice-wrap { grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; }
+  .dice-table { padding: 20px 13px 24px !important; border-radius: 19px !important; }
+  .dice-duel { gap: 9px !important; margin-top: 17px !important; }
+  .dice-side { min-width: 0; padding: 13px 5px !important; }
+  .dice-side h3 { font-size: clamp(11px, 3vw, 14px) !important; }
+  .dice-pair { gap: 7px !important; min-height: 68px !important; }
+  .die { width: clamp(48px, 16vw, 68px) !important; padding: 9px !important; border-radius: 13px !important; }
+  .dice-total { font-size: 25px !important; }
+  .dice-control { padding: 17px !important; }
+  .bet-actions { gap: 6px !important; }
+  .bet-actions button { min-width: 0; padding: 9px 5px; font-size: 12px; }
+}
+@media (max-width: 520px) {
+  .shell { padding-left: 10px !important; padding-right: 10px !important; }
+  .topbar { flex-wrap: nowrap; }
+  .brand { font-size: 14px !important; }
+  .sub { letter-spacing: 1.4px; }
+  .user-summary { font-size: 9px !important; }
+  #logoutBtn { padding: 7px 8px; font-size: 10px; }
+  .home-hero { padding: 17px !important; }
+  .panel { padding: 14px !important; }
+  .title { font-size: clamp(20px, 5.6vw, 24px) !important; }
+  .dice-table { padding: 18px 10px 22px !important; }
+  .dice-side { padding: 12px 3px !important; }
+  .dice-pair { gap: 6px !important; }
+  .die { width: clamp(43px, 14vw, 60px) !important; padding: 8px !important; }
+  .dice-result { font-size: 15px !important; }
+  .mobile-nav { min-height: 58px; }
+}
+@media (max-width: 380px) {
+  .topbar { gap: 5px; padding: 8px !important; }
+  .brand { font-size: 12px !important; }
+  .user-summary { font-size: 8px !important; gap: 3px !important; }
+  #logoutBtn { font-size: 9px; padding: 6px; }
+  .mobile-nav a { font-size: 7px !important; }
+  .mobile-nav span { font-size: 15px !important; }
+  .dice-side h3 { font-size: 10px !important; }
+}

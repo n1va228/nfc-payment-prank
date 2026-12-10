@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b16"><link rel="stylesheet" href="css/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/common.js"></script><title>Блэкджек — NFC CASINO</title></head><body><div class="shell"><header class="topbar"><a href="index.html"><div class="brand">♠ NFC <em>CASINO</em></div><div class="sub">MULTIPLAYER CLUB</div></a><div class="user-summary" id="userSummary"><a href="index.html">Войти</a></div><button id="logoutBtn">Выйти</button></header><div class="layout"><aside class="sidebar"><a class="navlink " href="index.html"><span>🏠</span>Главная</a><a class="navlink " href="slots.html"><span>🎰</span>Слоты</a><a class="navlink " href="roulette.html"><span>🎡</span>Рулетка</a><a class="navlink active" href="blackjack.html"><span>🃏</span>Блэкджек</a><a class="navlink " href="leaderboard.html"><span>🏆</span>Рейтинг</a><a class="navlink " href="profile.html"><span>👤</span>Профиль</a><hr style="border:0;border-top:1px solid var(--line);margin:12px 4px"><a class="navlink" href="admin.html">🛡️ Админ-панель</a></aside><main class="content"><section class="panel">
+<div class="eyebrow">GAME 03 / BLACKJACK TABLE</div>
+<div class="title">🃏 Блэкджек</div>
+<div class="muted">Ты против дилера. Цель — набрать ближе к 21, не перебрав.</div>
+<div class="bj-table">
+  <div class="hand-area"><div class="hand-label">ДИЛЕР <span id="dealerScore">—</span></div><div class="cards" id="dealerCards"><div class="card-back">♠</div></div></div>
+  <div class="table-center"><span>♠</span><b>BLACKJACK</b><small>ДИЛЕР СТОИТ НА 17</small></div>
+  <div class="hand-area"><div class="hand-label">ТВОИ КАРТЫ <span id="playerScore">—</span></div><div class="cards" id="playerCards"><div class="card-placeholder">Твои карты появятся здесь</div></div></div>
+</div>
+<div class="bj-controls">
+ <div class="field" id="betField"><label>СТАВКА · 100–10 000 ФИШЕК, ШАГ 100</label><input id="bjBet" type="number" min="100" max="10000" step="100" value="500"></div>
+ <div class="button-row"><button class="primary" id="bjStart">НОВАЯ ИГРА</button><button id="bjHit" disabled>ВЗЯТЬ КАРТУ</button><button id="bjStand" disabled>ОСТАНОВИТЬСЯ</button></div>
+ <div class="bj-message" id="bjMessage">Сделай ставку и начни раздачу.</div>
+</div>
+<div class="notice">Блэкджек платит 3:2. Обычная победа — 1:1. При ничьей ставка возвращается. Дилер останавливается на любом 17. Только виртуальные фишки.</div>
+</section><style>
+.bj-table{background:radial-gradient(ellipse at center,#17614f,#0d3c35 70%,#092922);border:8px solid #8c6841;border-radius:34px;padding:22px 18px;margin:20px 0;min-height:330px;box-shadow:inset 0 0 35px #001d16,0 12px 28px #0005}
+.hand-area{min-height:104px}.hand-label{font-size:11px;letter-spacing:2px;color:#d7f7e9;font-weight:800;margin-bottom:10px}.hand-label span{color:#ffe29b;margin-left:8px;font-size:14px}
+.cards{display:flex;gap:8px;flex-wrap:wrap;min-height:75px;align-items:center}.playing-card{width:55px;height:76px;border-radius:8px;background:#f8f7f0;color:#182338;display:flex;flex-direction:column;justify-content:space-between;padding:6px;font-weight:900;box-shadow:0 3px 8px #0005;animation:deal .2s ease-out}.playing-card .rank{font-size:19px}.playing-card .suit{font-size:22px;align-self:flex-end}.playing-card.red{color:#c52d48}.card-back{width:55px;height:76px;border:3px solid #f0d99b;border-radius:8px;background:repeating-linear-gradient(45deg,#263c74,#263c74 5px,#18274f 5px,#18274f 10px);display:grid;place-items:center;color:#f0d99b;font-size:25px}.card-placeholder{font-size:12px;color:#b6d9cc}.table-center{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px;color:#d4f5e6}.table-center span{font-size:24px}.table-center b{letter-spacing:4px}.table-center small{font-size:9px;letter-spacing:2px;opacity:.7}
+.bj-controls{max-width:600px;margin:auto}.button-row{display:flex;gap:8px;flex-wrap:wrap}.button-row button{flex:1;min-width:125px}.bj-message{min-height:46px;padding:13px 2px;color:var(--cyan);font-weight:700;font-size:14px}
+@keyframes deal{from{transform:translateY(-12px) rotate(-5deg);opacity:.2}to{transform:none;opacity:1}}
+@media(max-width:500px){.bj-table{padding:16px 10px;border-width:5px}.playing-card,.card-back{width:47px;height:66px}.playing-card .rank{font-size:16px}.playing-card .suit{font-size:18px}}
+</style></main></div><nav class="mobile-nav"><a href="index.html"><span>🏠</span>Главная</a><a href="slots.html"><span>🎰</span>Слоты</a><a href="roulette.html"><span>🎡</span>Рулетка</a><a href="blackjack.html"><span>🃏</span>Блэкджек</a><a href="leaderboard.html"><span>🏆</span>Рейтинг</a></nav></div><script>(async()=>{
+ let p=await requirePlayer();if(!p)return;
+ const start=$('bjStart'),hit=$('bjHit'),stand=$('bjStand'),betField=$('betField');
+ const suits={ '♠':'black','♣':'black','♥':'red','♦':'red' };
+ const cardHtml=c=>`<div class="playing-card ${suits[c.suit]||''}"><span class="rank">${c.rank}</span><span class="suit">${c.suit}</span></div>`;
+ function render(d){
+  $('playerCards').innerHTML=(d.player_hand||[]).map(cardHtml).join('');
+  $('dealerCards').innerHTML=d.dealer_hidden?cardHtml(d.dealer_hand[0])+'<div class="card-back">?</div>':(d.dealer_hand||[]).map(cardHtml).join('');
+  $('playerScore').textContent=d.player_score??'—';
+  $('dealerScore').textContent=d.dealer_hidden?'?':(d.dealer_score??'—');
+  betField.classList.toggle('hidden',!d.finished);
+  hit.disabled=!!d.finished;stand.disabled=!!d.finished;start.disabled=!d.finished;
+ }
+ function message(d){
+  const names={active:'Твой ход. Возьми карту или остановись.',win:'Победа! Выплата '+fmt(d.payout)+' ₸, чистый выигрыш +'+fmt(d.net_profit)+' ₸.',lose:'Дилер выиграл. Ставка проиграна.',bust:'Перебор! Ты набрал больше 21. Ставка проиграна.',push:'Ничья. Ставка возвращена.',blackjack:'БЛЭКДЖЕК! Выплата 3:2 — '+fmt(d.payout)+' ₸.',dealer_blackjack:'У дилера блэкджек. Эта раздача проиграна.'};
+  $('bjMessage').textContent=names[d.status]||'Раздача завершена.';
+ }
+ async function action(name,bet){
+  [start,hit,stand].forEach(b=>b.disabled=true);$('bjMessage').textContent='Обрабатываем раздачу на сервере…';
+  try{
+   const args={action_name:name};if(bet!==undefined)args.bet_amount=bet;
+   const {data,error}=await nfcClient.rpc('blackjack_action',args);if(error)throw error;
+   render(data);message(data);p=await getProfile();renderHeader(p);
+   if(data.finished){start.disabled=false;}else{hit.disabled=false;stand.disabled=false;}
+  }catch(e){$('bjMessage').textContent=e.message;start.disabled=false;}
+ }
+ start.onclick=()=>{const bet=Number($('bjBet').value);if(!Number.isInteger(bet)||bet<100||bet>10000||bet%100!==0){$('bjMessage').textContent='Ставка от 100 до 10 000 с шагом 100.';return;}action('start',bet);};
+ hit.onclick=()=>action('hit');stand.onclick=()=>action('stand');
+})();</script></body></html>
