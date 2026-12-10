@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/common.js"></script>
+  <title>Neon Slots — NFC CASINO</title>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a href="index.html"><div class="brand">♠ NFC <em>CASINO</em></div><div class="sub">MULTIPLAYER CLUB</div></a>
+    <div class="user-summary" id="userSummary"><a href="index.html">Войти</a></div>
+    <button id="logoutBtn">Выйти</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="navlink" href="index.html"><span>🏠</span>Главная</a>
+      <a class="navlink active" href="slots.html"><span>🎰</span>Слоты</a>
+      <a class="navlink" href="roulette.html"><span>🎡</span>Рулетка</a>
+      <a class="navlink" href="blackjack.html"><span>🃏</span>Блэкджек</a>
+      <a class="navlink" href="dice.html"><span>🎲</span>Кости</a>
+      <a class="navlink" href="rooms.html#poker"><span>♠️</span>Покер</a>
+      <a class="navlink" href="rooms.html"><span>🌐</span>Онлайн-столы</a>
+      <a class="navlink" href="leaderboard.html"><span>🏆</span>Рейтинг</a>
+      <a class="navlink" href="profile.html"><span>👤</span>Профиль</a>
+      <hr style="border:0;border-top:1px solid var(--line);margin:12px 4px">
+      <a class="navlink" href="admin.html"><span>🛡️</span>Админ-панель</a>
+    </aside>
+
+    <main class="content slots-page">
+      <section class="slots-heading">
+        <div>
+          <div class="eyebrow">GAME 01 / SLOT MACHINE</div>
+          <h1>Neon <span>Slots</span></h1>
+          <p>Испытай удачу. Собери комбинацию и забери виртуальный выигрыш.</p>
+        </div>
+        <div class="slots-live"><i></i> ВИРТУАЛЬНАЯ ИГРА</div>
+      </section>
+
+      <section class="slot-layout">
+        <div class="slot-main panel">
+          <div class="slot-machine-top">
+            <div class="machine-brand"><span>✦</span> NFC JACKPOT <span>✦</span></div>
+            <div class="machine-lights"><b></b><b></b><b></b><b></b><b></b></div>
+          </div>
+
+          <div class="slot-display" id="slotMachine">
+            <div class="display-topline"><span>LUCKY SPIN</span><span>777 • NEON EDITION</span></div>
+            <div class="reel-window">
+              <div class="reel-track"><div class="reel" aria-label="Первый барабан">🍒</div></div>
+              <div class="reel-track"><div class="reel" aria-label="Второй барабан">⭐</div></div>
+              <div class="reel-track"><div class="reel" aria-label="Третий барабан">💎</div></div>
+            </div>
+            <div class="display-bottomline"><span>GOOD LUCK</span><span>GOOD LUCK</span><span>GOOD LUCK</span></div>
+            <div class="slot-result-glow" aria-hidden="true"></div>
+          </div>
+
+          <div class="slot-controls">
+            <div class="bet-control">
+              <div class="bet-label"><label for="slotBet">ТВОЯ СТАВКА</label><span>100–5 000 ФИШЕК</span></div>
+              <div class="bet-input-wrap"><button type="button" class="bet-adjust" id="betMinus" aria-label="Уменьшить ставку">−</button><input id="slotBet" type="number" min="100" max="5000" step="100" value="500" inputmode="numeric"><button type="button" class="bet-adjust" id="betPlus" aria-label="Увеличить ставку">+</button></div>
+              <div class="bet-presets"><button type="button" data-bet="100">100</button><button type="button" data-bet="500">500</button><button type="button" data-bet="1000">1 000</button><button type="button" data-bet="5000">MAX</button></div>
+            </div>
+            <button class="primary spin-button" id="spinBtn"><span class="spin-icon">⟳</span><span>КРУТИТЬ БАРАБАНЫ</span></button>
+            <div class="slot-message" id="slotMsg" role="status" aria-live="polite">Выбери ставку и нажми кнопку запуска</div>
+          </div>
+          <div class="slot-footnote"><span>♢</span> Только виртуальные фишки. Игра не использует реальные деньги.</div>
+        </div>
+
+        <aside class="slot-side">
+          <section class="panel payout-panel">
+            <div class="eyebrow">PAYTABLE</div>
+            <h2>Таблица выплат</h2>
+            <p class="muted">Выплата включает сумму твоей ставки.</p>
+            <div class="payout-row jackpot"><div class="payout-symbols">💎 💎 💎</div><div class="payout-detail"><b>10×</b><span>ДЖЕКПОТ</span></div></div>
+            <div class="payout-row"><div class="payout-symbols">⭐ ⭐ ⭐</div><div class="payout-detail"><b>7×</b><span>ТРИ ЗВЕЗДЫ</span></div></div>
+            <div class="payout-row"><div class="payout-symbols">🍒 🍒 🍒</div><div class="payout-detail"><b>5×</b><span>ТРИ ОДИНАКОВЫХ</span></div></div>
+            <div class="payout-row"><div class="payout-symbols">🍋 🍋 <span>•</span></div><div class="payout-detail"><b>2×</b><span>ЛЮБАЯ ПАРА</span></div></div>
+          </section>
+          <section class="panel tips-panel">
+            <div class="tip-icon">✦</div>
+            <div><b>Как играть</b><p class="muted">Установи ставку, запусти барабаны и дождись результата. Выигрыш автоматически зачисляется на баланс.</p></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Основная навигация">
+<a href="index.html"><span>🏠</span><small>Главная</small></a>
+<a href="slots.html"><span>🎰</span><small>Слоты</small></a>
+<a href="roulette.html"><span>🎡</span><small>Рулетка</small></a>
+<a href="blackjack.html"><span>🃏</span><small>Блэкджек</small></a>
+<a href="dice.html"><span>🎲</span><small>Кости</small></a>
+<details class="mobile-more"><summary><span>☰</span><small>Ещё</small></summary><div class="mobile-more-menu">
+<a href="rooms.html#poker">♠️ Покер</a><a href="rooms.html">🌐 Онлайн-комнаты</a><a href="leaderboard.html">🏆 Рейтинг</a><a href="admin.html" class="admin-nav hidden">🛡️ Админ-панель</a>
+</div></details>
+</nav>
+</div>
+
+<script>
+(async()=>{
+  let p=await requirePlayer();
+  if(!p)return;
+  const btn=$('spinBtn');
+  const reels=[...document.querySelectorAll('.reel')];
+  const machine=$('slotMachine');
+  const msg=$('slotMsg');
+  const betInput=$('slotBet');
+  const setBet=(value)=>{betInput.value=Math.max(100,Math.min(5000,Math.round(value/100)*100));};
+  $('betMinus').onclick=()=>setBet(Number(betInput.value||500)-100);
+  $('betPlus').onclick=()=>setBet(Number(betInput.value||500)+100);
+  document.querySelectorAll('[data-bet]').forEach(b=>b.onclick=()=>setBet(Number(b.dataset.bet)));
+  btn.onclick=async()=>{
+    const bet=Number(betInput.value);
+    if(!Number.isInteger(bet)||bet<100||bet>5000){msg.textContent='Ставка должна быть от 100 до 5 000 фишек.';msg.className='slot-message is-error';return;}
+    btn.disabled=true;
+    machine.classList.remove('is-win','is-loss');
+    msg.textContent='Барабаны вращаются…';
+    msg.className='slot-message is-spinning';
+    reels.forEach((r,i)=>{r.classList.remove('spin-stop');r.classList.add('spin');r.style.animationDelay=`${i*0.09}s`;});
+    try{
+      const {data,error}=await nfcClient.rpc('play_slots',{bet_amount:bet});
+      if(error)throw error;
+      reels.forEach((r,i)=>{r.classList.remove('spin');r.classList.add('spin-stop');r.textContent=data.symbols[i];});
+      const won=Number(data.payout)>0;
+      machine.classList.add(won?'is-win':'is-loss');
+      if(won){msg.textContent=`✦ ВЫИГРЫШ ${fmt(data.payout)} фишек · результат ${data.net_profit>0?'+':''}${fmt(data.net_profit)} ✦`;msg.className='slot-message is-win-message';}
+      else{msg.textContent=`Ставка ${fmt(bet)} фишек проиграла. Попробуешь ещё?`;msg.className='slot-message is-loss-message';}
+      p=await getProfile();
+      renderHeader(p);
+    }catch(e){
+      reels.forEach(r=>r.classList.remove('spin'));
+      msg.textContent=e.message;
+      msg.className='slot-message is-error';
+    }finally{btn.disabled=false;}
+  };
+})();
+</script>
+</body>
+</html>
