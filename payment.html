@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFC Payment Prank</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;background:#080d0b;color:#eaffef;
+  font-family:Arial,sans-serif;display:flex;align-items:center;
+  justify-content:center;padding:20px;
+}
+.card{
+  width:100%;max-width:420px;background:#101a14;
+  border:1px solid #28583a;border-radius:22px;padding:26px;
+  box-shadow:0 0 35px #00a34a22;text-align:center;
+}
+.demo{
+  color:#65e995;font-size:11px;letter-spacing:3px;
+  border:1px solid #28613c;border-radius:20px;
+  padding:8px;margin-bottom:24px;
+}
+.icon{font-size:42px;margin-bottom:10px}
+h1{font-size:22px;margin:0 0 8px}
+.sub{color:#9bb5a2;font-size:13px}
+.amount{
+  font-size:38px;font-weight:bold;margin:32px 0 8px;
+  color:#ff7777;
+}
+.status{font-size:14px;color:#ffd27a;min-height:22px}
+.track{
+  height:7px;background:#26352b;border-radius:10px;
+  margin:24px 0;overflow:hidden;
+}
+.fill{
+  height:100%;width:0;background:#55e88a;
+  transition:width .2s;
+}
+button{
+  width:100%;padding:16px;border:0;border-radius:12px;
+  background:#35c96b;color:#06150b;font-weight:bold;
+  font-size:15px;cursor:pointer;
+}
+button:disabled{opacity:.5}
+.result{display:none;margin-top:25px}
+.result h2{color:#6cf49b;font-size:24px}
+.result p{color:#b7cbbd;line-height:1.5}
+.small{font-size:11px;color:#789180;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="demo">ДЕМО · NFC PRANK · НЕ БАНК</div>
+  <div class="icon">💳</div>
+  <h1>ПЛАТЁЖНАЯ СИМУЛЯЦИЯ</h1>
+  <div class="sub">Демонстрация звука и голосового уведомления</div>
+
+  <div class="amount">−99 990 ₸</div>
+  <div class="status" id="status">Ожидание запуска...</div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+
+  <button id="start">ЗАПУСТИТЬ РОЗЫГРЫШ</button>
+
+  <div class="result" id="result">
+    <h2>😂 РОЗЫГРЫШ!</h2>
+    <p>Это была шутка. Никаких денег не списано.<br>
+    Твой баланс в безопасности ❤️</p>
+  </div>
+
+  <div class="small">
+    УЧЕБНАЯ АНИМАЦИЯ · НЕТ СВЯЗИ С БАНКОМ
+  </div>
+</div>
+
+<script>
+const start = document.getElementById("start");
+const statusText = document.getElementById("status");
+const fill = document.getElementById("fill");
+const result = document.getElementById("result");
+
+let audio;
+
+function beep(freq=800,duration=.12){
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+  osc.type="sine";
+  osc.frequency.value=freq;
+  gain.gain.value=.12;
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.start();
+  osc.stop(audio.currentTime+duration);
+}
+
+function speak(text){
+  return new Promise(resolve=>{
+    if(!("speechSynthesis" in window)){
+      resolve();
+      return;
+    }
+    speechSynthesis.cancel();
+
+    const msg=new SpeechSynthesisUtterance(text);
+    msg.lang="ru-RU";
+    msg.rate=.9;
+    msg.pitch=1.05;
+    msg.volume=1;
+
+    const voices=speechSynthesis.getVoices();
+    const russian=voices.filter(v=>v.lang.toLowerCase().startsWith("ru"));
+    const female=russian.find(v=>
+      /milena|алёна|алена|anna|ирина|female/i.test(v.name)
+    );
+    if(female) msg.voice=female;
+    else if(russian.length) msg.voice=russian[0];
+
+    msg.onend=resolve;
+    msg.onerror=resolve;
+    speechSynthesis.speak(msg);
+  });
+}
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+start.onclick=async()=>{
+  start.disabled=true;
+  result.style.display="none";
+  fill.style.width="0%";
+
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+  await audio.resume();
+
+  statusText.textContent="Подготовка демонстрации...";
+  beep(950,.12);
+  await wait(900);
+
+  statusText.textContent="Обработка демонстрационной операции...";
+  fill.style.width="35%";
+  beep(650,.1);
+  await wait(1100);
+
+  statusText.textContent="Проверка тестового сценария...";
+  fill.style.width="70%";
+  beep(750,.1);
+  await wait(900);
+
+  fill.style.width="100%";
+  statusText.textContent="Демонстрация завершена";
+
+  beep(1000,.18);
+  await wait(400);
+
+  await speak("Внимание. Демонстрационное уведомление. С вашего счёта якобы списано девяносто девять тысяч девятьсот девяносто тенге.");
+
+  await wait(700);
+  result.style.display="block";
+  statusText.textContent="Шутка раскрыта";
+  start.disabled=false;
+  start.textContent="ПОВТОРИТЬ";
+};
+</script>
+</body>
+</html>
