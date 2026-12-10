@@ -8,7 +8,7 @@ async function getProfile(){
  if(error)throw error;return data;
 }
 function renderHeader(p){
- const el=$('userSummary');if(el)el.innerHTML=p?`<span class="nick">${esc(p.username)} ${p.is_admin?'🛡️':''}</span><span class="money">${fmt(p.balance)} ₸</span>`:`<a href="index.html">Войти</a>`;
+ const el=$('userSummary');if(el)el.innerHTML=p?`<span class="nick">${esc(p.username)} ${p.is_admin?'🛡️':''}</span><a class="profile-shortcut" href="profile.html" aria-label="Профиль">👤 Профиль</a><span class="money">${fmt(p.balance)} ₸</span>`:`<a href="index.html">Войти</a>`;
  // Ссылка на админку — только элемент интерфейса; реальные права обязательно проверяются сервером.
  document.querySelectorAll('a[href="admin.html"]').forEach(a=>a.classList.toggle('hidden',!p?.is_admin));
 }

@@ -295,9 +295,19 @@ input,select{min-width:0}
   .dice-side h3 { font-size: 10px !important; }
 }
 
-/* Mobile navigation: profile for every player, admin entry shown only to admins. */
-@media (max-width: 850px) {
-  .mobile-nav { justify-content:flex-start !important; overflow-x:auto !important; overscroll-behavior-x:contain; }
-  .mobile-nav a { flex:0 0 64px !important; min-width:64px !important; }
-  .mobile-nav a.hidden { display:none !important; }
+/* Unified navigation and profile shortcut */
+.profile-shortcut{display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border:1px solid #526b4d;border-radius:9px;background:#18291d;color:#f1dfb2;font-size:12px;font-weight:800;white-space:nowrap}
+.profile-shortcut:hover{border-color:var(--gold);background:#263a29}
+.mobile-nav{justify-content:space-between;gap:2px;overflow-x:auto;}
+.mobile-nav a{flex:1 0 0;min-width:0;white-space:nowrap;}
+.mobile-nav .admin-nav.hidden{display:none!important}
+@media(max-width:850px){
+ .mobile-nav{justify-content:space-between;gap:1px;padding:6px 4px}
+ .mobile-nav a{flex:1 0 0;min-width:0;padding:3px 1px;font-size:clamp(7px,2.15vw,9px);}
+ .mobile-nav span{font-size:clamp(14px,4vw,18px)}
+ .profile-shortcut{padding:6px 7px;font-size:10px}
+}
+@media(max-width:380px){
+ .profile-shortcut{font-size:9px;padding:5px}
+ .mobile-nav a{font-size:7px}
 }
