@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFC Roulette</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:radial-gradient(circle,#29203b,#090812 75%);
+ color:white;font-family:Arial,sans-serif;
+ display:flex;justify-content:center;align-items:center;padding:20px
+}
+.app{width:100%;max-width:440px;text-align:center}
+h1{font-size:32px;letter-spacing:3px;margin:0 0 8px}
+.sub{color:#b7a8d6;font-size:13px;margin-bottom:24px}
+canvas{width:min(85vw,360px);height:min(85vw,360px);max-width:360px;max-height:360px}
+button{
+ width:100%;max-width:360px;margin-top:22px;padding:17px;
+ border:0;border-radius:14px;background:linear-gradient(90deg,#ff4d8d,#a855f7);
+ color:white;font-size:17px;font-weight:bold;cursor:pointer;
+ box-shadow:0 5px 25px #a855f755
+}
+button:disabled{opacity:.5}
+#result{
+ margin:22px auto 0;padding:18px;max-width:360px;
+ border:1px solid #a855f7;border-radius:15px;
+ background:#ffffff10;display:none
+}
+#result strong{display:block;font-size:23px;color:#ffd166;margin-top:8px}
+.note{font-size:11px;color:#a99dbb;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="app">
+ <h1>🎰 ROULETTE</h1>
+ <div class="sub">NFC CHALLENGE · КОЛЕСО СЛУЧАЙНОСТИ</div>
+ <canvas id="wheel" width="700" height="700"></canvas>
+ <button id="spin">КРУТИТЬ РУЛЕТКУ</button>
+ <div id="result">
+   ТВОЁ ЗАДАНИЕ:
+   <strong id="task"></strong>
+ </div>
+ <div class="note">Развлекательная игра · Результат выбирается случайно</div>
+</div>
+<script>
+const items=[
+ "Расскажи смешную историю",
+ "Изобрази любимого актёра",
+ "Спой припев любой песни",
+ "Сделай 5 приседаний",
+ "Назови 3 своих таланта",
+ "Расскажи необычный факт о себе",
+ "Изобрази робота 10 секунд",
+ "Придумай всем прозвище"
+];
+const colors=[
+ "#ef476f","#8338ec","#3a86ff","#06d6a0",
+ "#ffbe0b","#fb5607","#c77dff","#00b4d8"
+];
+const canvas=document.getElementById("wheel");
+const ctx=canvas.getContext("2d");
+const center=350,radius=320;
+const slice=Math.PI*2/items.length;
+let rotation=0,busy=false;
+
+function draw(){
+ ctx.clearRect(0,0,700,700);
+ ctx.save();
+ ctx.translate(center,center);
+ ctx.rotate(rotation);
+ items.forEach((item,i)=>{
+   const a=i*slice-Math.PI/2;
+   ctx.beginPath();
+   ctx.moveTo(0,0);
+   ctx.arc(0,0,radius,a,a+slice);
+   ctx.closePath();
+   ctx.fillStyle=colors[i];
+   ctx.fill();
+   ctx.strokeStyle="#fff";
+   ctx.lineWidth=4;
+   ctx.stroke();
+
+   ctx.save();
+   ctx.rotate(a+slice/2);
+   ctx.textAlign="right";
+   ctx.fillStyle="#fff";
+   ctx.font="bold 24px Arial";
+   ctx.shadowColor="#000";
+   ctx.shadowBlur=5;
+   ctx.fillText(item, radius-20,8,210);
+   ctx.restore();
+ });
+ ctx.beginPath();
+ ctx.arc(0,0,48,0,Math.PI*2);
+ ctx.fillStyle="#171126";
+ ctx.fill();
+ ctx.strokeStyle="#fff";
+ ctx.lineWidth=5;
+ ctx.stroke();
+ ctx.restore();
+
+ ctx.beginPath();
+ ctx.moveTo(350,5);
+ ctx.lineTo(325,55);
+ ctx.lineTo(375,55);
+ ctx.closePath();
+ ctx.fillStyle="#fff";
+ ctx.fill();
+ ctx.strokeStyle="#a855f7";
+ ctx.lineWidth=5;
+ ctx.stroke();
+}
+draw();
+
+document.getElementById("spin").onclick=()=>{
+ if(busy)return;
+ busy=true;
+ const button=document.getElementById("spin");
+ const result=document.getElementById("result");
+ result.style.display="none";
+ button.disabled=true;
+ button.textContent="КОЛЕСО ВРАЩАЕТСЯ...";
+
+ const chosen=Math.floor(Math.random()*items.length);
+ const target=chosen*slice+slice/2;
+ const current=((rotation%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+ const desired=(Math.PI*2-target%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+ const extra=6+Math.floor(Math.random()*3);
+ const start=rotation;
+ const distance=extra*Math.PI*2+((desired-current+Math.PI*2)%(Math.PI*2));
+ const duration=4800;
+ const began=performance.now();
+
+ function animate(now){
+   const t=Math.min((now-began)/duration,1);
+   const eased=1-Math.pow(1-t,4);
+   rotation=start+distance*eased;
+   draw();
+   if(t<1){
+     requestAnimationFrame(animate);
+   }else{
+     rotation=rotation%(Math.PI*2);
+     draw();
+     document.getElementById("task").textContent=items[chosen];
+     result.style.display="block";
+     button.disabled=false;
+     button.textContent="КРУТИТЬ ЕЩЁ РАЗ";
+     busy=false;
+   }
+ }
+ requestAnimationFrame(animate);
+};
+</script>
+</body>
+</html>
