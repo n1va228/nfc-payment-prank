@@ -41,6 +41,28 @@
 @media(max-width:650px){.bj-table{min-height:440px;padding:20px 13px;border-width:7px;border-radius:34px;gap:14px}.hand-area{min-height:116px;padding:13px 11px}.playing-card,.card-back{width:53px;height:76px}.playing-card .rank{font-size:19px}.playing-card .suit{font-size:22px}.cards{gap:7px}.bj-controls{padding:16px}.button-row button{min-width:calc(50% - 8px)}}
 @media(max-width:390px){.bj-table{padding:15px 9px}.playing-card,.card-back{width:46px;height:68px}.playing-card .rank{font-size:17px}.playing-card .suit{font-size:19px}.button-row button{min-width:100%}}
 @media(prefers-reduced-motion:reduce){.playing-card{animation:none}.button-row button{transition:none}}
+
+/* PREMIUM BLACKJACK POLISH v2 */
+.bj-table{min-height:560px;margin:26px 0 24px;padding:30px 34px 28px;border-width:11px;border-radius:46% / 14%;background:radial-gradient(ellipse at 50% 45%,#218263 0%,#126048 42%,#073526 100%);box-shadow:inset 0 0 0 2px #f4d99b88,inset 0 0 70px #00180fbb,0 20px 42px #0008;}
+.bj-table:before{inset:13px;border:1px solid #f1d18a88;border-radius:46% / 14%;box-shadow:inset 0 0 22px #d6b46a14}
+.hand-area{min-height:148px;background:linear-gradient(145deg,#06271dcc,#082f24b8);border-color:#e1c17b66;box-shadow:0 10px 22px #00170f66,inset 0 1px #ffffff0b}
+.hand-label{font-size:12px;color:#f5e7c6}
+.cards{min-height:96px;gap:12px}
+.playing-card{width:70px;height:98px;border-radius:10px;padding:8px 9px;box-shadow:0 10px 18px #00130e88,0 1px 0 #fff inset}
+.playing-card .rank{font-size:24px}.playing-card .suit{font-size:28px}
+.card-back{width:70px;height:98px;background:repeating-linear-gradient(45deg,#1c4c3d 0 5px,#123b30 5px 10px);box-shadow:0 10px 18px #00130e88,inset 0 0 0 3px #ffffff22}
+.table-center{padding:18px 12px}.table-center span{width:60px;height:60px;font-size:30px;box-shadow:0 0 0 7px #d5b46b22,0 0 28px #e7c87933,0 6px 18px #00150e99}
+.table-center b{font-size:16px;letter-spacing:6px}.table-center small{font-size:10px}
+.bj-controls{position:relative;overflow:hidden;border-color:#d9b76c88;background:linear-gradient(145deg,#142b20,#071810);box-shadow:0 15px 34px #0005,inset 0 1px #ffffff0a}
+.bj-controls:before{content:'♠  BLACKJACK  ♠';display:block;text-align:center;margin:-3px 0 17px;color:#d9bd7c;font-size:10px;font-weight:900;letter-spacing:3px;opacity:.85}
+.bj-message{border-color:#d9b76c88;background:linear-gradient(90deg,#0a2118,#102d20);box-shadow:inset 3px 0 #d8b76f}
+.button-row button{min-height:52px}
+#bjStart:not(:disabled){box-shadow:0 4px 0 #79572c,0 9px 20px #c49a4a22}
+#bjHit:not(:disabled),#bjStand:not(:disabled){background:linear-gradient(180deg,#315743,#173a2a);border-color:#a8c49a;color:#f4f0df}
+.notice{border-color:#c7a36366;background:linear-gradient(90deg,#101f17,#15291d)}
+@media(max-width:650px){.bj-table{min-height:490px;padding:21px 14px;border-width:8px;border-radius:32px;gap:16px}.hand-area{min-height:132px;padding:14px 12px}.playing-card,.card-back{width:58px;height:82px}.playing-card .rank{font-size:20px}.playing-card .suit{font-size:23px}.cards{gap:8px;min-height:88px}.table-center{padding:8px}.table-center span{width:48px;height:48px}.bj-controls{padding:16px}.bj-controls:before{margin-bottom:13px}.button-row button{min-height:50px}}
+@media(max-width:390px){.bj-table{padding:16px 9px}.playing-card,.card-back{width:49px;height:72px}.playing-card .rank{font-size:17px}.playing-card .suit{font-size:20px}.cards{gap:6px}.hand-area{padding:12px 9px}}
+
 </style></main></div><nav class="mobile-nav" aria-label="Основная навигация">
 <a href="index.html"><span>🏠</span><small>Главная</small></a>
 <a href="slots.html"><span>🎰</span><small>Слоты</small></a>
@@ -56,8 +78,8 @@
  const suits={ '♠':'black','♣':'black','♥':'red','♦':'red' };
  const cardHtml=c=>`<div class="playing-card ${suits[c.suit]||''}"><span class="rank">${c.rank}</span><span class="suit">${c.suit}</span></div>`;
  function render(d){
-  $('playerCards').innerHTML=(d.player_hand||[]).map(cardHtml).join('');
-  $('dealerCards').innerHTML=d.dealer_hidden?cardHtml(d.dealer_hand[0])+'<div class="card-back">?</div>':(d.dealer_hand||[]).map(cardHtml).join('');
+  $('playerCards').innerHTML=(d.player_hand||[]).length?(d.player_hand||[]).map(cardHtml).join(''):'<div class="card-placeholder">Твои карты появятся здесь</div>';
+  $('dealerCards').innerHTML=d.dealer_hidden?(d.dealer_hand||[]).length?cardHtml(d.dealer_hand[0])+'<div class="card-back">?</div>':'<div class="card-back">♠</div>':(d.dealer_hand||[]).length?(d.dealer_hand||[]).map(cardHtml).join(''):'<div class="card-back">♠</div>'; 
   $('playerScore').textContent=d.player_score??'—';
   $('dealerScore').textContent=d.dealer_hidden?'?':(d.dealer_score??'—');
   betField.classList.toggle('hidden',!d.finished);
@@ -78,4 +100,20 @@
  }
  start.onclick=()=>{const bet=Number($('bjBet').value);if(!Number.isInteger(bet)||bet<100||bet>10000||bet%100!==0){$('bjMessage').textContent='Ставка от 100 до 10 000 с шагом 100.';return;}action('start',bet);};
  hit.onclick=()=>action('hit');stand.onclick=()=>action('stand');
+ // Restore an unfinished hand after refresh/navigation without changing the deck or balance.
+ try{
+  const {data,error}=await nfcClient.rpc('blackjack_resume');
+  if(error)throw error;
+  if(data&&data.status==='active'){
+   render(data);message(data);
+   $('bjMessage').textContent='Незавершённая раздача восстановлена. Продолжай игру.';
+   start.disabled=true;hit.disabled=false;stand.disabled=false;
+  }else{
+   render({finished:true,player_hand:[],dealer_hand:[]});
+   start.disabled=false;hit.disabled=true;stand.disabled=true;
+  }
+ }catch(e){
+  $('bjMessage').textContent='Не удалось проверить активную раздачу: '+e.message;
+  start.disabled=false;hit.disabled=true;stand.disabled=true;
+ }
 })();</script></body></html>
