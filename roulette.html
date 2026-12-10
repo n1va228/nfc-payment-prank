@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b16"><link rel="stylesheet" href="css/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/common.js"></script><title>Рулетка — NFC CASINO</title></head><body><div class="shell"><header class="topbar"><a href="index.html"><div class="brand">♠ NFC <em>CASINO</em></div><div class="sub">MULTIPLAYER CLUB</div></a><div class="user-summary" id="userSummary"><a href="index.html">Войти</a></div><button id="logoutBtn">Выйти</button></header><div class="layout"><aside class="sidebar"><a class="navlink " href="index.html"><span>🏠</span>Главная</a><a class="navlink " href="slots.html"><span>🎰</span>Слоты</a><a class="navlink active" href="roulette.html"><span>🎡</span>Рулетка</a><a class="navlink " href="blackjack.html"><span>🃏</span>Блэкджек</a><a class="navlink " href="leaderboard.html"><span>🏆</span>Рейтинг</a><a class="navlink " href="profile.html"><span>👤</span>Профиль</a><hr style="border:0;border-top:1px solid var(--line);margin:12px 4px"><a class="navlink" href="admin.html">🛡️ Админ-панель</a></aside><main class="content"><section class="panel">
+<div class="eyebrow">GAME 02 / EUROPEAN ROULETTE</div>
+<div class="title">🎡 Европейская рулетка</div>
+<div class="muted">37 секторов · одно зеро · результат определяется на сервере.</div>
+<div class="roulette-stage">
+  <div class="wheel-wrap"><div class="wheel-pointer">▼</div><div class="wheel" id="wheel"><div class="wheel-center">0</div></div></div>
+  <div class="result-pill" id="rouletteResult">Ожидаем ставку</div>
+</div>
+<div class="bet-area">
+  <div class="field"><label>ТИП СТАВКИ</label><select id="betType"><option value="color">Цвет — 1:1</option><option value="parity">Чёт / нечёт — 1:1</option><option value="number">Точное число — 35:1</option></select></div>
+  <div class="field" id="colorChoice"><label>ВЫБЕРИ ЦВЕТ</label><div class="choice-row"><button type="button" class="choice active red-choice" data-choice="red">🔴 Красное</button><button type="button" class="choice black-choice" data-choice="black">⚫ Чёрное</button></div></div>
+  <div class="field hidden" id="parityChoice"><label>ВЫБЕРИ</label><div class="choice-row"><button type="button" class="choice active" data-choice="even">Чётное</button><button type="button" class="choice" data-choice="odd">Нечётное</button></div></div>
+  <div class="field hidden" id="numberChoice"><label>ЧИСЛО ОТ 0 ДО 36</label><div class="number-grid" id="numberGrid"></div></div>
+  <div class="field"><label>СТАВКА · 100–10 000 ФИШЕК</label><input id="rouletteBet" type="number" min="100" max="10000" step="100" value="500"></div>
+  <button class="primary" id="rouletteSpin">СДЕЛАТЬ СТАВКУ И КРУТИТЬ</button>
+  <div id="rouletteMessage" class="success"></div>
+</div>
+<div class="notice">Выплаты включают ставку: точное число — 36× от ставки (чистый выигрыш 35×), красное/чёрное и чёт/нечёт — 2×. Зеро проигрывает ставкам на цвет и чётность. Только виртуальные фишки.</div>
+</section><style>
+.roulette-stage{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;padding:20px 0}
+.wheel-wrap{position:relative;width:180px;height:180px;display:grid;place-items:center}
+.wheel{width:160px;height:160px;border-radius:50%;border:8px solid #d8c18a;background:conic-gradient(#087d52 0deg 9.73deg,#b3263c 9.73deg 19.46deg,#171b29 19.46deg 29.19deg,#b3263c 29.19deg 38.92deg,#171b29 38.92deg 48.65deg,#b3263c 48.65deg 58.38deg,#171b29 58.38deg 68.11deg,#b3263c 68.11deg 77.84deg,#171b29 77.84deg 87.57deg,#b3263c 87.57deg 97.3deg,#171b29 97.3deg 107.03deg,#b3263c 107.03deg 116.76deg,#171b29 116.76deg 126.49deg,#b3263c 126.49deg 136.22deg,#171b29 136.22deg 145.95deg,#b3263c 145.95deg 155.68deg,#171b29 155.68deg 165.41deg,#b3263c 165.41deg 175.14deg,#171b29 175.14deg 184.87deg,#b3263c 184.87deg 194.6deg,#171b29 194.6deg 204.33deg,#b3263c 204.33deg 214.06deg,#171b29 214.06deg 223.79deg,#b3263c 223.79deg 233.52deg,#171b29 233.52deg 243.25deg,#b3263c 243.25deg 252.98deg,#171b29 252.98deg 262.71deg,#b3263c 262.71deg 272.44deg,#171b29 272.44deg 282.17deg,#b3263c 282.17deg 291.9deg,#171b29 291.9deg 301.63deg,#b3263c 301.63deg 311.36deg,#171b29 311.36deg 321.09deg,#b3263c 321.09deg 330.82deg,#171b29 330.82deg 340.55deg,#b3263c 340.55deg 350.28deg,#171b29 350.28deg 360deg);box-shadow:0 0 35px #43eadb33;display:grid;place-items:center;transition:transform 3s cubic-bezier(.12,.75,.12,1)}
+.wheel-center{width:42px;height:42px;border-radius:50%;background:#d8c18a;color:#172033;display:grid;place-items:center;font-weight:900;border:4px solid #8c7040}.wheel-pointer{position:absolute;top:-5px;z-index:2;color:#ffe4a1;font-size:23px;text-shadow:0 2px 5px #000}
+.wheel-spin{transform:rotate(1440deg)}.result-pill{min-width:170px;min-height:58px;border:1px solid var(--line);border-radius:15px;background:#0b1222;padding:12px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800}
+.ball{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:white;font-size:18px}.ball.red{background:#b3263c}.ball.black{background:#171b29;border:1px solid #6e7890}.ball.green{background:#087d52}
+.bet-area{max-width:520px;margin:0 auto}.choice-row{display:flex;gap:9px}.choice{flex:1}.choice.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset;background:#193b49}.red-choice{border-color:#a93249}.black-choice{border-color:#596276}
+.number-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.num{padding:9px 2px;border-radius:8px;font-size:12px}.red-num{background:#9f263a}.black-num{background:#161d2d}.green-num{background:#087d52}.num.active{outline:2px solid var(--cyan);outline-offset:1px}
+@media(max-width:500px){.wheel-wrap{width:150px;height:150px}.wheel{width:135px;height:135px}.number-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style></main></div><nav class="mobile-nav"><a href="index.html"><span>🏠</span>Главная</a><a href="slots.html"><span>🎰</span>Слоты</a><a href="roulette.html"><span>🎡</span>Рулетка</a><a href="blackjack.html"><span>🃏</span>Блэкджек</a><a href="leaderboard.html"><span>🏆</span>Рейтинг</a></nav></div><script>(async()=>{
+ let p=await requirePlayer();if(!p)return;
+ const redNums=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+ let selected={color:'red',parity:'even',number:'7'};
+ const type=$('betType'),grid=$('numberGrid'),wheel=$('wheel');
+ for(let n=0;n<=36;n++){const b=document.createElement('button');b.type='button';b.className='num '+(n===0?'green-num':redNums.includes(n)?'red-num':'black-num')+(n===7?' active':'');b.textContent=n;b.dataset.choice=String(n);b.onclick=()=>{selected.number=String(n);grid.querySelectorAll('.num').forEach(x=>x.classList.toggle('active',x===b));};grid.append(b);}
+ function choices(container,key){container.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{selected[key]=b.dataset.choice;container.querySelectorAll('[data-choice]').forEach(x=>x.classList.toggle('active',x===b));});}
+ choices($('colorChoice'),'color');choices($('parityChoice'),'parity');
+ type.onchange=()=>{ $('colorChoice').classList.toggle('hidden',type.value!=='color');$('parityChoice').classList.toggle('hidden',type.value!=='parity');$('numberChoice').classList.toggle('hidden',type.value!=='number');};
+ const colorNames={red:'красное',black:'чёрное',green:'зеро'};
+ const btn=$('rouletteSpin');
+ btn.onclick=async()=>{
+  const bet=Number($('rouletteBet').value),kind=type.value,choice=selected[kind];
+  if(!Number.isInteger(bet)||bet<100||bet>10000){$('rouletteMessage').textContent='Ставка должна быть от 100 до 10 000.';return;}
+  btn.disabled=true;$('rouletteMessage').textContent='Колесо вращается…';$('rouletteResult').textContent='🎡';wheel.classList.add('wheel-spin');
+  try{
+   const {data,error}=await nfcClient.rpc('play_roulette',{bet_amount:bet,bet_type:kind,bet_choice:choice});if(error)throw error;
+   wheel.classList.remove('wheel-spin');const n=data.number;const c=data.color;
+   $('rouletteResult').innerHTML=`<span class="ball ${c}">${n}</span><b>${c==='green'?'ЗЕРО':c==='red'?'КРАСНОЕ':'ЧЁРНОЕ'}</b>`;
+   const choiceText=kind==='number'?'число '+choice:kind==='color'?colorNames[choice]:(choice==='even'?'чётное':'нечётное');
+   $('rouletteMessage').textContent=data.won?`ПОБЕДА! Выпало ${n}. Твоя ставка «${choiceText}». Выплата ${fmt(data.payout)} ₸, чистый выигрыш +${fmt(data.net_profit)} ₸.`:`Не повезло. Выпало ${n}. Твоя ставка «${choiceText}» проиграла ${fmt(bet)} ₸.`;
+   p=await getProfile();renderHeader(p);
+  }catch(e){wheel.classList.remove('wheel-spin');$('rouletteResult').textContent='Ошибка';$('rouletteMessage').textContent=e.message;}
+  finally{btn.disabled=false;}
+ };
+})();</script></body></html>
