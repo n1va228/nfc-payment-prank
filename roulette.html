@@ -43,7 +43,17 @@
 .bet-area{max-width:560px;margin:0 auto}.choice-row{display:flex;gap:9px}.choice{flex:1}.choice.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset;background:#193b49}.red-choice{border-color:#a93249}.black-choice{border-color:#596276}.number-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.num{padding:9px 2px;border-radius:8px;font-size:12px}.red-num{background:#9f263a}.black-num{background:#161d2d}.green-num{background:#087d52}.num.active{outline:2px solid var(--cyan);outline-offset:1px}
 @media(max-width:650px){.roulette-stage{grid-template-columns:1fr;gap:18px;padding:22px 12px}.wheel-wrap{width:min(76vw,320px)!important;height:auto!important;aspect-ratio:1/1!important}.roulette-result-card{max-width:320px;padding:16px}.result-pill{min-height:72px}.number-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:380px){.wheel-wrap{width:min(82vw,285px)!important;height:auto!important;aspect-ratio:1/1!important}.wheel-number{width:18px;height:18px;margin:-9px 0 0 -9px;font-size:8px}.wheel-rim{padding:8px}}
-</style></main></div><nav class="mobile-nav"><a href="index.html"><span>🏠</span>Домой</a><a href="slots.html"><span>🎰</span>Слоты</a><a href="roulette.html"><span>🎡</span>Рулетка</a><a href="blackjack.html"><span>🃏</span>Блэкджек</a><a href="dice.html"><span>🎲</span>Кости</a><a href="rooms.html#poker"><span>♠️</span>Покер</a><a href="rooms.html"><span>🌐</span>Комнаты</a></nav></div><script>(async()=>{
+</style></main></div><nav class="mobile-nav">
+<a href="index.html"><span>🏠</span>Домой</a>
+<a href="slots.html"><span>🎰</span>Слоты</a>
+<a href="roulette.html"><span>🎡</span>Рулетка</a>
+<a href="blackjack.html"><span>🃏</span>Блэкджек</a>
+<a href="dice.html"><span>🎲</span>Кости</a>
+<a href="rooms.html"><span>🌐</span>Комнаты</a>
+<a href="leaderboard.html"><span>🏆</span>Рейтинг</a>
+<a href="profile.html"><span>👤</span>Профиль</a>
+<a class="hidden" href="admin.html"><span>🛡️</span>Админ</a>
+</nav></div><script>(async()=>{
  let p=await requirePlayer();if(!p)return;
  const redNums=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
  const wheelOrder=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
